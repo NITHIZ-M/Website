@@ -1,0 +1,514 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #fcfcfb;
+  --paper-slip: #ffffff;
+  --paper-note: #f6f5f2;
+  --paper-field: #f2f1ed;
+  --paper-field-focus: #ebe9e2;
+  --paper-bg-img: url('/assets/paper-tile.webp');
+  --ink: #000000;
+  --ink-rgb: 0 0 0;
+  --ink-secondary: #000000;
+  --ink-secondary-rgb: 0 0 0;
+  --ink-muted: #000000;
+  --ink-muted-rgb: 0 0 0;
+  --ink-invert: #ffffff;
+  --tag-bg: #f5f4f0;
+  --tag-alt-bg: #f2f1ec;
+  --shadow-color: rgba(15, 15, 14, 0.09);
+  --header-veil: rgba(252, 252, 251, 0.86);
+  --divider-stroke: %23000000;
+  --divider-opacity: 0.52;
+}
+
+:root[data-theme='dark'] {
+  --paper: #26292d;
+  --paper-slip: #2f3338;
+  --paper-note: #32363c;
+  --paper-field: #393e45;
+  --paper-field-focus: #42474f;
+  --paper-bg-img: url('/assets/paper-tile-dark.webp');
+  --ink: #ffffff;
+  --ink-rgb: 255 255 255;
+  --ink-secondary: #ffffff;
+  --ink-secondary-rgb: 255 255 255;
+  --ink-muted: #ffffff;
+  --ink-muted-rgb: 255 255 255;
+  --ink-invert: #181a1d;
+  --tag-bg: #353940;
+  --tag-alt-bg: #3a3e46;
+  --shadow-color: rgba(0, 0, 0, 0.34);
+  --header-veil: rgba(38, 41, 45, 0.86);
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    background-image: var(--paper-bg-img);
+    background-size: 512px 512px;
+    background-repeat: repeat;
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--ink-invert);
+  }
+
+  /* Deter casual drag-saving and mobile long-press image download */
+  img,
+  canvas {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Airtight theme text contrast — ensures every heading, line, label, and link
+   is pure black in bright theme and pure white in dark theme even on live HMR. */
+:root[data-theme='dark'] .text-ink,
+:root[data-theme='dark'] .text-ink-soft,
+:root[data-theme='dark'] .text-ink-muted,
+:root[data-theme='dark'] .text-ink-faint,
+:root[data-theme='dark'] h1,
+:root[data-theme='dark'] h2,
+:root[data-theme='dark'] h3,
+:root[data-theme='dark'] p,
+:root[data-theme='dark'] dt,
+:root[data-theme='dark'] dd,
+:root[data-theme='dark'] li,
+:root[data-theme='dark'] label,
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] textarea {
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder {
+  color: #ffffff;
+  opacity: 0.72;
+}
+
+:root:not([data-theme='dark']) .text-ink,
+:root:not([data-theme='dark']) .text-ink-soft,
+:root:not([data-theme='dark']) .text-ink-muted,
+:root:not([data-theme='dark']) .text-ink-faint,
+:root:not([data-theme='dark']) h1,
+:root:not([data-theme='dark']) h2,
+:root:not([data-theme='dark']) h3,
+:root:not([data-theme='dark']) p,
+:root:not([data-theme='dark']) dt,
+:root:not([data-theme='dark']) dd,
+:root:not([data-theme='dark']) li,
+:root:not([data-theme='dark']) label,
+:root:not([data-theme='dark']) input,
+:root:not([data-theme='dark']) textarea {
+  color: #000000;
+}
+
+:root:not([data-theme='dark']) input::placeholder,
+:root:not([data-theme='dark']) textarea::placeholder {
+  color: #000000;
+  opacity: 0.65;
+}
+
+:root[data-theme='dark'] .border-ink\/15,
+:root[data-theme='dark'] .border-ink\/18,
+:root[data-theme='dark'] .border-ink\/20,
+:root[data-theme='dark'] .border-ink\/25 {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme='dark'] .divide-ink\/12 > :not([hidden]) ~ :not([hidden]),
+:root[data-theme='dark'] .divide-ink\/15 > :not([hidden]) ~ :not([hidden]),
+:root[data-theme='dark'] .divide-ink\/22 > :not([hidden]) ~ :not([hidden]),
+:root[data-theme='dark'] .divide-ink\/25 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+:root[data-theme='dark'] .bg-ink {
+  background-color: #ffffff;
+}
+
+:root[data-theme='dark'] .bg-ink\/25 {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Torn-Paper Pasted Theme (adapts cleanly to Bright & Dark themes!) ── */
+
+.torn-wrap {
+  filter: drop-shadow(0 5px 12px var(--shadow-color));
+}
+
+.torn-wrap-sm {
+  filter: drop-shadow(0 2px 6px var(--shadow-color));
+}
+
+.torn-sheet {
+  background-color: var(--paper-slip);
+  background-image: var(--paper-bg-img);
+  background-size: 380px 380px;
+  clip-path: url(#torn-sheet);
+  transition: background-color 0.35s ease;
+}
+
+.torn-note {
+  background-color: var(--paper-note);
+  clip-path: url(#torn-note);
+  transition: background-color 0.35s ease;
+}
+
+.torn-field {
+  background-color: var(--paper-field);
+  clip-path: url(#torn-field);
+  transition: background-color 0.2s ease;
+}
+
+.torn-field:focus-within {
+  background-color: var(--paper-field-focus);
+}
+
+.torn-tag {
+  background-color: var(--tag-bg);
+  color: var(--ink);
+  clip-path: url(#torn-btn);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.torn-tag:hover {
+  background-color: var(--ink);
+  color: var(--ink-invert);
+  transform: translateY(-1.5px) rotate(0deg);
+}
+
+.torn-tag:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.torn-tag-alt {
+  background-color: var(--tag-alt-bg);
+  color: var(--ink);
+  clip-path: url(#torn-btn-alt);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.torn-tag-alt:hover {
+  background-color: var(--ink);
+  color: var(--ink-invert);
+  transform: translateY(-1.5px) rotate(0deg);
+}
+
+.torn-tag-alt:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.torn-btn-ink {
+  background-color: var(--ink);
+  color: var(--ink-invert);
+  clip-path: url(#torn-btn);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.35s ease;
+}
+
+.torn-btn-ink:hover {
+  opacity: 0.88;
+  transform: translateY(-1.5px) rotate(0deg);
+}
+
+.torn-btn-ink:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+/* Scroll-aware gentle header veil so nav links always stay crisp */
+.site-header {
+  padding-top: max(0.85rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding-top: max(1.2rem, env(safe-area-inset-top));
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header {
+    padding-left: max(3.5rem, env(safe-area-inset-left));
+    padding-right: max(3.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Fluid dual-constraint sizing so every mobile/tablet/landscape/desktop ratio fits cleanly */
+.page2-portrait-slot {
+  width: clamp(128px, min(46vw, 27svh), 240px);
+}
+
+@media (min-width: 640px) {
+  .page2-portrait-slot {
+    width: clamp(200px, min(40vw, 31svh), 290px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page2-portrait-slot {
+    width: clamp(290px, min(30vw, 44svh), 395px);
+  }
+}
+
+.page2-title-slot {
+  height: clamp(44px, 8.2svh, 68px);
+  width: clamp(185px, 60vw, 290px);
+}
+
+@media (min-width: 1024px) {
+  .page2-title-slot {
+    height: clamp(86px, 12.5svh, 118px);
+    width: min(100%, 440px);
+  }
+}
+
+.frame3-img {
+  width: clamp(140px, min(46vw, 28svh), 240px);
+}
+
+@media (min-width: 1024px) {
+  .frame3-img {
+    width: clamp(270px, min(28vw, 46svh), 385px);
+  }
+}
+
+.frame5-img {
+  width: clamp(118px, min(38vw, 21svh), 200px);
+}
+
+@media (min-width: 1024px) {
+  .frame5-img {
+    width: clamp(210px, min(20vw, 32svh), 285px);
+  }
+}
+
+.frame6-pond {
+  width: min(100%, calc(42svh * 1.777));
+}
+
+@media (min-width: 1024px) {
+  .frame6-pond {
+    width: 100%;
+    max-width: min(100%, calc(60svh * 1.777));
+  }
+}
+
+/* Ultra-short landscape phones (e.g. 667x375, 844x390) switch Page 02 side-by-side cleanly */
+@media (max-width: 1023px) and (max-height: 520px) and (orientation: landscape) {
+  .page2-grid {
+    display: grid !important;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 3.5rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  .page2-grid > div:first-child {
+    order: 1 !important;
+  }
+  .page2-grid > div:last-child {
+    order: 2 !important;
+    justify-content: flex-end !important;
+  }
+  .page2-portrait-slot {
+    width: clamp(115px, min(28vw, 52svh), 185px);
+  }
+  .page2-title-slot {
+    height: clamp(36px, 11svh, 52px);
+    width: clamp(150px, 34vw, 220px);
+  }
+}
+
+.site-header[data-scrolled='true'] {
+  background: linear-gradient(to bottom, var(--header-veil) 58%, transparent 100%);
+  backdrop-filter: blur(5px);
+}
+
+/* Crisp nav active hairline */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* Right-edge minimalist 6-dot page jumper */
+.page-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  opacity: 0.32;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.page-dot:hover {
+  opacity: 0.85;
+  transform: scale(1.3);
+}
+
+.page-dot[data-active='true'] {
+  opacity: 1;
+  transform: scale(1.45);
+}
+
+/* Smooth accordion unfolding for creation notes */
+@keyframes noteUnfold {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.note-unfold {
+  animation: noteUnfold 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle keyboard focus visibility for robustness */
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+/* Honor reduced-motion preferences gracefully */
+@media (prefers-reduced-motion: reduce) {
+  .greeting-enter,
+  .scroll-tick,
+  .note-unfold {
+    animation: none !important;
+  }
+}
+
+/* Hand-inked wobbly divider adapting crisply to pure black (Light) & pure white (Dark) */
+.torn-divider {
+  width: 100%;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 120 3.5, 240 6.8, 360 4.6 S 600 6.4, 720 4.2 S 960 6.5, 1080 4.7 T 1200 5.2' fill='none' stroke='%23000000' stroke-opacity='0.52' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+:root[data-theme='dark'] .torn-divider {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 120 3.5, 240 6.8, 360 4.6 S 600 6.4, 720 4.2 S 960 6.5, 1080 4.7 T 1200 5.2' fill='none' stroke='%23ffffff' stroke-opacity='0.62' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Initial entrance fade for "Hello... I am" */
+@keyframes greetingArrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.greeting-enter {
+  animation: greetingArrive 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bottom scroll cue drop */
+@keyframes scrollTick {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 140%, 0);
+    opacity: 0;
+  }
+}
+
+.scroll-tick {
+  animation: scrollTick 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Organic frameless ink-splash mask for the koi pond */
+.pond-splash-mask {
+  -webkit-mask-image: url('/assets/pond-splash-mask.png');
+  mask-image: url('/assets/pond-splash-mask.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-note);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+  opacity: 0.45;
+  border-radius: 999px;
+}
