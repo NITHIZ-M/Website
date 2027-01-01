@@ -700,7 +700,7 @@ export const KoiPond: React.FC<KoiPondProps> = ({ theme }) => {
     <div ref={wrapRef} className="pond-splash-mask relative w-full aspect-[16/9] select-none">
       {/* Bright Day Ink Pond */}
       <img
-        src="/assets/ink-pond-scene.webp"
+        src="./assets/ink-pond-scene.webp"
         alt="Bright Japanese ink garden pond with sakura trees, lotus, waterfall, and Yukimi-doro lantern"
         width={2240}
         height={1260}
@@ -712,7 +712,7 @@ export const KoiPond: React.FC<KoiPondProps> = ({ theme }) => {
       />
       {/* Dusk Charcoal Night Pond with dim pale-yellow moonlight & Yukimi-doro stone lantern glow */}
       <img
-        src="/assets/ink-pond-night.webp"
+        src="./assets/ink-pond-night.webp"
         alt="Night view of the Japanese garden pond with dim yellow moonlight on the waterfall and trees and a warm glowing stone lantern"
         width={2240}
         height={1260}

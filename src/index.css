@@ -8,7 +8,7 @@
   --paper-note: #f6f5f2;
   --paper-field: #f2f1ed;
   --paper-field-focus: #ebe9e2;
-  --paper-bg-img: url('/assets/paper-tile.webp');
+  --paper-bg-img: var(--paper-tile-light, url('/assets/paper-tile.webp'));
   --ink: #000000;
   --ink-rgb: 0 0 0;
   --ink-secondary: #000000;
@@ -30,7 +30,7 @@
   --paper-note: #32363c;
   --paper-field: #393e45;
   --paper-field-focus: #42474f;
-  --paper-bg-img: url('/assets/paper-tile-dark.webp');
+  --paper-bg-img: var(--paper-tile-dark, url('/assets/paper-tile-dark.webp'));
   --ink: #ffffff;
   --ink-rgb: 255 255 255;
   --ink-secondary: #ffffff;
@@ -488,8 +488,8 @@ button:focus-visible,
 
 /* Organic frameless ink-splash mask for the koi pond */
 .pond-splash-mask {
-  -webkit-mask-image: url('/assets/pond-splash-mask.png');
-  mask-image: url('/assets/pond-splash-mask.png');
+  -webkit-mask-image: var(--pond-mask-img, url('/assets/pond-splash-mask.png'));
+  mask-image: var(--pond-mask-img, url('/assets/pond-splash-mask.png'));
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;

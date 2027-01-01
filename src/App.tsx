@@ -573,7 +573,7 @@ export default function App() {
         style={{ opacity: 0, width: 360, height: 520 }}
       >
         <img
-          src="/assets/portrait-one-torn.webp"
+          src="./assets/portrait-one-torn.webp"
           alt={PROFILE.name}
           width={750}
           height={1086}

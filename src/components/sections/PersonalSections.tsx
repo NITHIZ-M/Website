@@ -32,7 +32,7 @@ export function PersonalSections() {
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
             <img
               data-scroll-visual="true"
-              src="/assets/portrait-two-torn.webp"
+              src="./assets/portrait-two-torn.webp"
               alt={PROFILE.name}
               width={839}
               height={971}
@@ -161,7 +161,7 @@ export function PersonalSections() {
           <div className="lg:col-span-4 flex items-center justify-center lg:justify-start">
             <img
               data-scroll-visual="true"
-              src="/assets/portrait-three-torn.webp?v=4"
+              src="./assets/portrait-three-torn.webp?v=4"
               alt={PROFILE.name}
               loading="lazy"
               decoding="async"
